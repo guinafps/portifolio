@@ -17,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("host") || "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") || "https";
   const base = new URL(`${protocol}://${host}`);
-  const title = "Joao Pedro dos Santos — Programador Freelancer";
-  const description = "Programador freelancer desde setembro de 2024, com experiência em Lua para FiveM, mod menus, bots para Discord, sites e aplicações.";
+  const title = "JPDEV — Sites e sistemas para negócios em Mundo Novo";
+  const description = "Sites institucionais, lojas virtuais, aplicativos e sistemas sob medida para negócios de Mundo Novo e região.";
   return {
     metadataBase: base,
     title: { default: title, template: "%s | Joao Pedro dos Santos" },
@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
       shortcut: "/favicon-jp.png?v=20260816",
       apple: "/favicon-jp.png?v=20260816",
     },
-    openGraph: { title, description, type: "website", locale: "pt_BR", url: base, siteName: "Joao Pedro dos Santos" },
+    openGraph: { title, description, type: "website", locale: "pt_BR", url: base, siteName: "JPDEV" },
     twitter: { card: "summary", title, description },
   };
 }

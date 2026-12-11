@@ -8,7 +8,7 @@ import { getSettings } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Contato — Joao Pedro dos Santos",
-  description: "Entre em contato para conversar sobre scripts para FiveM, bots para Discord, sites e aplicações.",
+  description: "Fale com a JPDEV sobre sites institucionais, lojas virtuais, aplicativos e sistemas sob medida para seu negócio em Mundo Novo e região.",
 };
 
 export default async function ContactPage() {

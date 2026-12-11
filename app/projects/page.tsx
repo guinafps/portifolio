@@ -9,7 +9,7 @@ import { getPublishedProjects, getSettings } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Projetos — Joao Pedro dos Santos",
-  description: "Cases reais de aplicações, bots, portais e automações desenvolvidos por Joao Pedro dos Santos.",
+  description: "Conheça os trabalhos já realizados por João Pedro, da JPDEV. Um arquivo de projetos entregues, com imagens, descrições e links.",
 };
 
 export default async function ProjectsPage() {

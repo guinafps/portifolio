@@ -1,6 +1,33 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { homeCopy } from "../components/public/home-copy.ts";
+import { referenceCopy } from "../components/public/reference-copy.ts";
+
+test("positions all three languages for local businesses without changing the project archive", async () => {
+  const titles = {
+    pt: ["Sites institucionais", "Lojas virtuais", "Aplicativos", "Sistemas sob medida"],
+    en: ["Business websites", "Online stores", "Apps", "Custom systems"],
+    es: ["Sitios corporativos", "Tiendas virtuales", "Aplicaciones", "Sistemas a medida"],
+  };
+  for (const locale of ["pt", "en", "es"]) {
+    assert.deepEqual(homeCopy[locale].serviceTitles, titles[locale]);
+    assert.equal(homeCopy[locale].serviceTexts.length, 4);
+    assert.match(homeCopy[locale].aboutText2, /Mundo Novo/);
+    assert.match(referenceCopy[locale].intro, /JPDEV.*Mundo Novo/);
+    assert.doesNotMatch(JSON.stringify([homeCopy[locale], referenceCopy[locale]]), /FiveM|Discord|mod menus/i);
+  }
+  const files = ["components/public/preferences.tsx", "app/about/page.tsx", "app/contact/page.tsx", "app/layout.tsx"];
+  for (const path of files) {
+    const source = await readFile(new URL(`../${path}`, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /FiveM|Discord|mod menus/i, path);
+  }
+  const home = await readFile(new URL("../components/public/home-experience.tsx", import.meta.url), "utf8");
+  const detail = await readFile(new URL("../components/public/case-experience.tsx", import.meta.url), "utf8");
+  assert.match(home, /serviceIcons = \[Globe2, ShoppingBag, Smartphone, Layers3\]/);
+  assert.doesNotMatch(home, /serviceBrands/);
+  for (const field of ["description", "projectUrl", "githubUrl"]) assert.match(detail, new RegExp(`project\\.${field}`));
+});
 
 test("ships a portfolio-specific homepage", async () => {
   const [home, layout] = await Promise.all([
@@ -8,7 +35,7 @@ test("ships a portfolio-specific homepage", async () => {
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
   ]);
   assert.match(home, /HomeExperience/);
-  assert.match(layout, /Joao Pedro dos Santos — Programador Freelancer/);
+  assert.match(layout, /JPDEV — Sites e sistemas para negócios em Mundo Novo/);
   assert.doesNotMatch(layout, /\/og-studio\.png/);
   assert.doesNotMatch(home + layout, /codex-preview|SkeletonPreview|react-loading-skeleton/);
 });

@@ -370,10 +370,10 @@ export function SiteShell({
           </div>
           <div className="footer-column footer-focus">
             <p>{t("footer.focus")}</p>
-            <span>{t("footer.fivem")}</span>
-            <span>{t("footer.discord")}</span>
-            <span>{t("footer.web")}</span>
-            <span>{t("footer.experiences")}</span>
+            <span>{t("footer.sites")}</span>
+            <span>{t("footer.stores")}</span>
+            <span>{t("footer.apps")}</span>
+            <span>{t("footer.systems")}</span>
           </div>
         </div>
 

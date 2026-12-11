@@ -2,7 +2,7 @@
 
 import Link from "@/components/ui/safe-link";
 import { useRef, useState } from "react";
-import { ArrowUpRight, Code2, Globe2, Layers3, MessageCircle, Fingerprint, Workflow } from "lucide-react";
+import { ArrowUpRight, Code2, Globe2, Layers3, MessageCircle, Fingerprint, Workflow, ShoppingBag, Smartphone } from "lucide-react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import type { Project, SiteSettings } from "@/lib/portfolio";
@@ -13,8 +13,7 @@ import { homeCopy } from "./home-copy";
 import { referenceCopy } from "./reference-copy";
 import { IntroSequence, type IntroStage } from "./intro-sequence";
 
-const serviceIcons = [Globe2, Layers3, MessageCircle, Code2];
-const serviceBrands = ["", "", "discord", "fivem"];
+const serviceIcons = [Globe2, ShoppingBag, Smartphone, Layers3];
 const differenceIcons = [Fingerprint, Workflow, MessageCircle];
 
 export function HomeExperience({ projects, settings }: { projects: Project[]; settings: SiteSettings }) {
@@ -93,7 +92,7 @@ export function HomeExperience({ projects, settings }: { projects: Project[]; se
 
       <section className="jp-differences jp-dark" id="diferenciais"><div className="jp-container"><h2>{r.differencesTitle.map(line => <span key={line}>{line}</span>)}</h2><div className="jp-difference-grid">{r.differences.map(([title, description], index) => { const Icon = differenceIcons[index]; return <article key={title}><Icon className="jp-difference-icon" size={30} aria-hidden="true" /><h3>{title}</h3><p>{description}</p><div className={`jp-planet jp-planet-${index}`} aria-hidden="true"><span /></div></article>; })}</div><ContactButton /></div></section>
 
-      <section className="jp-services jp-light"><div className="jp-container"><header className="jp-centered-heading"><h2>{r.servicesTitle}<br /><span className="jp-accent">{r.servicesAccent}</span></h2></header><div className="jp-service-layout"><div className="jp-orbit-art" aria-hidden="true"><i /><i /><i /><span className="jp-orbit-logo"><img src="/jp-monogram.png" alt="" width="120" height="120" /></span><span className="jp-orbit-node node-web"><Globe2 /></span><span className="jp-orbit-node node-code"><Code2 /></span><span className="jp-orbit-node node-data"><Layers3 /></span><span className="jp-orbit-node node-chat"><MessageCircle /></span></div><div className="jp-service-grid">{c.serviceTitles.map((title, index) => { const Icon = serviceIcons[index]; return <article key={title}><div className="nova-service-icon">{serviceBrands[index] ? <span className={`nova-brand-icon brand-${serviceBrands[index]}`} aria-hidden="true" /> : <Icon strokeWidth={1.4} aria-hidden="true" />}</div><h3>{title}</h3><p>{c.serviceTexts[index]}</p></article>; })}</div></div></div></section>
+      <section className="jp-services jp-light"><div className="jp-container"><header className="jp-centered-heading"><h2>{r.servicesTitle}<br /><span className="jp-accent">{r.servicesAccent}</span></h2></header><div className="jp-service-layout"><div className="jp-orbit-art" aria-hidden="true"><i /><i /><i /><span className="jp-orbit-logo"><img src="/jp-monogram.png" alt="" width="120" height="120" /></span><span className="jp-orbit-node node-web"><Globe2 /></span><span className="jp-orbit-node node-code"><Code2 /></span><span className="jp-orbit-node node-data"><Layers3 /></span><span className="jp-orbit-node node-chat"><MessageCircle /></span></div><div className="jp-service-grid">{c.serviceTitles.map((title, index) => { const Icon = serviceIcons[index]; return <article key={title}><div className="nova-service-icon"><Icon strokeWidth={1.4} aria-hidden="true" /></div><h3>{title}</h3><p>{c.serviceTexts[index]}</p></article>; })}</div></div></div></section>
 
       <section className="jp-contact jp-dark" id="contato"><div className="jp-container"><h2>{r.contactTitle.map(line => <span key={line}>{line}</span>)}</h2><p>{r.contactText}</p><ContactButton /><Link className="jp-form-link" href="/contact">{c.form}</Link><div className="jp-contact-brand" aria-hidden="true"><div /><img src="/jp-monogram.png" alt="" width="220" height="220" /></div></div></section>
 

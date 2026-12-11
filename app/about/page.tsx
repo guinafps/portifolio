@@ -6,7 +6,7 @@ import { getSettings } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Sobre — Joao Pedro dos Santos",
-  description: "Programador freelancer com experiência em Lua para FiveM, mod menus, bots para Discord, sites e aplicações.",
+  description: "Sites institucionais, lojas virtuais, aplicativos e sistemas sob medida para negócios de Mundo Novo e região.",
 };
 
 const principles = [["about.p1.title", "about.p1.text"], ["about.p2.title", "about.p2.text"], ["about.p3.title", "about.p3.text"]];
@@ -49,7 +49,7 @@ export default async function AboutPage() {
         </section>
 
         <div className="about-stack-rail" aria-label="Áreas de atuação">
-          <div>{["LUA / FIVEM", "DISCORD BOTS", "SITES", "APLICAÇÕES", "NODE.JS"].map((item) => <span key={item}>{item}<i /></span>)}</div>
+          <div>{["cap.sites.title", "cap.stores.title", "cap.apps.title", "cap.systems.title"].map((item) => <span key={item}><I18nText id={item} /><i /></span>)}</div>
         </div>
 
         <section className="principles">
